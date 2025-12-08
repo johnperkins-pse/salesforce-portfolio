@@ -1,4 +1,6 @@
 global class InvocableSoslSearcher {
+
+    // invocablemethod decoration allows this method to surface in Flows
     @InvocableMethod(label='Search for a String using SOSL')
     global static List<SearchResult> executeSoslSearch(List<String> searchList) {
 
@@ -21,9 +23,6 @@ global class InvocableSoslSearcher {
             }
             when 'Contact' {
                 fields = '(Id, FullName) LIMIT 1';
-            }
-            when 'Project' {
-                fields = '(Id, Full_Project_Name__c) LIMIT 1';
             }
             when null {
                 System.debug('No search object included in the search. Check your call to InvocableSoslSearcher and include the SObject you are searching.');
@@ -50,12 +49,6 @@ global class InvocableSoslSearcher {
                 }
                 when Opportunity o {
                     sr.recName = o.Name;
-                }
-                when Contact c {
-                    sr.recName = c.FirstName + c.LastName;
-                } 
-                when Project__c p {
-                    sr.recName = p.Full_Project_Name__c;
                 }
                 when null {
                     System.debug('SObject not found in SearchResults class (' + safeSearchObject + '). Check your spelling or install custom metadata.');
